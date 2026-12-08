@@ -9,7 +9,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from r20_benchmark import BANDS_PSI, GENERIC, ROOT, SCALES, SPECS, pressure_bands, row, write_csv
-from r20_pressure_strata import FOLDS, load_records, sweep_folds, tag, with_scale
+from r20_pressure_data import FOLDS, load_records, sweep_folds, tag, with_scale
 import r20_geometry as rg
 import r20_hierarchical as rh
 
@@ -228,7 +228,7 @@ def benchmark(records, out, workers, protocol):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_shared_pressure")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/pressure/shared_parameters")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--protocol", choices=("holdout_sweep", "holdout_pressure", "holdout_size",
                                                "holdout_configuration", "all_fit"), required=True)

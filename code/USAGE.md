@@ -85,12 +85,9 @@ options prefer measured fits. The named `model="pooled"` selects the newer
 regularized pooled control directly. Use one selector per call. The moment
 functions use their own calibrations and still use the legacy interface.
 
-The aspect-ratio, learned geometry-distance, loss-ablation and pressure
-checkpoints are analysis assets. The force API exposes the selected
-pressure-blind weights. The existing optional pressure term for overturning
-moment belongs to its separate calibration. The
-repository modeling report at `analysis/R20_MODELING_REPORT.md` explains
-the holdouts and model choices.
+The force API ships the selected pressure-blind weights. The optional pressure
+term for overturning moment belongs to its separate calibration. See the
+holdout results and weight choices in the [current model report](../analysis/MODEL_STATUS.md).
 
 ### Runtime files
 
@@ -180,7 +177,8 @@ size.
 
 | file | contents |
 |---|---|
-| `tire_predict.py` | main API and embedded calibration |\n| `r20_force_weights.npz` | selected named weights for R20 forces |
+| `tire_predict.py` | main API and embedded calibration |
+| `r20_force_weights.npz` | selected named weights for R20 forces |
 | `outputs/tire_parameters.csv` | per-tire parameters, wide format |
 | `outputs/pooled_fallback.csv` | pooled fallback parameters |
 | `outputs/baseline_params.parquet` | same, long format |

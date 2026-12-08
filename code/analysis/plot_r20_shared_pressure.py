@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = ROOT / "analysis/r20_shared_pressure"
+DEFAULT_OUT = ROOT / "analysis/pressure/shared_parameters"
 PRESSURES = (8, 10, 12, 14)
 FAMILIES = {
     "lateral": ("Lateral force", "lateral"),

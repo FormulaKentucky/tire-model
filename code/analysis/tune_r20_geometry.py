@@ -94,7 +94,7 @@ def load_rows(path):
 
 
 def load_data(pool, data):
-    with np.load(ROOT / "analysis/r20/nlls_controls.npz", allow_pickle=False) as stored:
+    with np.load(ROOT / "analysis/force/baseline/nlls_controls.npz", allow_pickle=False) as stored:
         controls = {sid: stored[sid][:fp.N_FITTED[spec.family]] for sid, spec in SPECS.items()}
     paths = [data] * len(SPECS)
     entries = list(pool.map(prepare, SPECS, paths, [controls] * len(SPECS)))
@@ -137,12 +137,9 @@ def refit(entries, controls, out):
     rim_scores = summarize(load_grid(out, "holdout_configuration"))
     size_winner = min(size_scores, key=size_scores.get)
     rim_winner = min(rim_scores, key=rim_scores.get)
-    weighted = min((m for m in size_scores if m.startswith(("metric_", "both_"))),
-                   key=size_scores.get)
     candidates_by_file = {
         "whole_size_candidate": size_winner,
         "rim_candidate": rim_winner,
-        "weighted_geometry_candidate": weighted,
     }
     tuned_methods = candidates(CUTOFFS, MODES)
     selected = {method: tuned_methods[method] for method in candidates_by_file.values()}
@@ -164,7 +161,7 @@ def refit(entries, controls, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_geometry_tuning")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/force/tuning")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--protocol", choices=("holdout_size", "holdout_configuration",
                                               "nested_holdout_size", "refit"), required=True)

@@ -1,4 +1,4 @@
-"""Benchmark R20 archive, fit direct-force controls and evaluate geometry transfer."""
+"""Fit direct-force R20 controls and evaluate geometry transfer."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import csv
@@ -281,7 +281,7 @@ def evaluate_fold(test, controls, models, protocol, suffix=""):
     return result
 
 
-def save_model(out, models, filename="geometry_model.npz"):
+def save_model(out, models, filename):
     arrays = {"kernel_scale_in": rg.SCALE_IN, "feature_order": np.asarray(rg.FEATURES)}
     for family, choices in models.items():
         for key, array in zip(("base", "fz0", "centers", "head"), choices["rbf_distilled"]):
@@ -325,31 +325,9 @@ def fit_controls(pool, records, out, resume):
 
 def benchmark(data_dir, out, workers, *, resume_controls=False, controls_only=False):
     out.mkdir(parents=True, exist_ok=True)
-    with np.load(ROOT / "pinn" / "pinn_weights.npz") as weights:
-        archived = dict(weights)
-    exported = json.loads((ROOT / "pinn" / "pinn_predicted.json").read_text())
-    for family, tires in exported.items():
-        for tag, vec in tires.items():
-            np.testing.assert_allclose(rg.checkpoint_params(archived, family, rg.geometry_for_tag(tag)),
-                                       vec, rtol=1e-12, atol=1e-12)
+    metrics_rows = []
     with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork")) as pool:
         records = list(pool.map(load_record, SPECS, [data_dir] * len(SPECS)))
-        checkpoint = {r.sid: rg.checkpoint_params(archived, r.family, r.geometry)
-                      for r in records if r.family != "lateral"}
-        metrics_rows = []
-        for r in records:
-            baseline = r.predict(r.baseline)
-            metrics_rows.append(row(r, baseline, "archive", "shipped_nlls"))
-            if r.sid in checkpoint:
-                metrics_rows.append(row(r, r.predict(checkpoint[r.sid]),
-                                        "archive", "checkpoint", baseline))
-            if r.family == "gx":
-                source = SPECS[r.sid].depends_on
-                metrics_rows.append(row(r, r.with_carrier(checkpoint[source], r.fz0).predict(
-                    checkpoint[r.sid]), "archive", "checkpoint_chain", baseline))
-        if not (out / "accuracy.csv").exists():
-            write_csv(out / "accuracy.csv", metrics_rows)
-        print("Archive benchmark complete", flush=True)
         records, fitted = fit_controls(pool, records, out, resume_controls)
     controls = {sid: p for sid, p, _ in fitted}
     for r in records:
@@ -387,21 +365,8 @@ def train_geometry(out, records, controls, metrics_rows, workers):
         for future in jobs:
             metrics_rows.extend(future.result())
         full = pool.submit(train_fold, records, controls).result()
-    save_model(out, full)
     metrics_rows.extend(evaluate_fold(records, controls, full, "all_fit"))
     write_csv(out / "accuracy.csv", metrics_rows)
-
-
-def save_16_inch_predictions(out, full):
-    targets = ("160X75_R20_70", "160X75_R20_80")
-    np.savez(out / "unmeasured_160x75.npz", **{
-        f"{family}/{tag}": np.r_[base + rg.rbf_features(rg.geometry_for_tag(tag), centers) @ head,
-                                  rg.geometry_for_tag(tag)[0], fz0]
-        if family == "longitudinal"
-        else base + rg.rbf_features(rg.geometry_for_tag(tag), centers) @ head
-        for family in ("longitudinal", "gx", "gy")
-        for base, fz0, centers, head in (full[family]["rbf_distilled"],)
-        for tag in targets})
 
 
 def run_fold(train, test, controls, protocol, group):
@@ -428,33 +393,11 @@ def test_regularization(data_dir, out, workers):
     rows.extend(evaluate_fold(records, controls, full, "all_fit", "_prior"))
     write_csv(out / "regularized_accuracy.csv", rows)
     save_model(out, full, "regularized_model.npz")
-    save_16_inch_predictions(out, full)
 
 
 def regularized_fold(train, test, controls, protocol):
     models = train_fold(train, controls, prior_strength=.03)
     return evaluate_fold(test, controls, models, protocol, "_prior")
-
-
-def polish_archive_carrier(sid, data_dir, archived):
-    record = load_record(sid, data_dir)
-    checkpoint = rg.checkpoint_params(archived, record.family, record.geometry)
-    seeds = [record.baseline, checkpoint, np.asarray(GENERIC[record.family])]
-    params, _ = solve_constant([record], seeds, subsample=4200, polish=2, fit_limit=120)
-    return row(record, record.predict(params), "archive", "matched_direct_nlls"), params
-
-
-def archive_carrier_benchmark(data_dir, out, workers):
-    """Polish the G layers with the same carrier as the checkpoint comparison."""
-    out.mkdir(parents=True, exist_ok=True)
-    with np.load(ROOT / "pinn" / "pinn_weights.npz") as weights:
-        archived = dict(weights)
-    with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork")) as pool:
-        futures = [pool.submit(polish_archive_carrier, sid, data_dir, archived)
-                   for sid, spec in SPECS.items() if spec.family in rg.CARRIER]
-        results = [job.result() for job in futures]
-    write_csv(out / "archive_polish.csv", [r for r, _ in results])
-    np.savez(out / "archive_polish.npz", **{r["spec_id"]: p for r, p in results})
 
 
 def write_csv(path, rows):
@@ -467,7 +410,7 @@ def write_csv(path, rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis" / "r20")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis" / "force" / "baseline")
     parser.add_argument("--workers", type=int, default=4)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--regularized-only", action="store_true",
@@ -482,13 +425,10 @@ if __name__ == "__main__":
     if args.workers < 1:
         parser.error("--workers must be positive")
     data, out = args.data_dir.resolve(), args.out.resolve()
-    if args.archive_polish_only:
-        archive_carrier_benchmark(data, out, args.workers)
-    elif args.regularized_only:
+    if args.regularized_only:
         test_regularization(data, out, args.workers)
     else:
         benchmark(data, out, args.workers, resume_controls=args.resume_controls,
                   controls_only=args.controls_only)
         if not args.controls_only:
             test_regularization(data, out, args.workers)
-            archive_carrier_benchmark(data, out, args.workers)

@@ -19,19 +19,19 @@ class WeightSet:
 
 # Paths identify the original fit. Inference reads the adjacent runtime bundle.
 WEIGHT_SETS = {
-    "nlls": WeightSet("measured", "analysis/r20/nlls_controls.npz",
+    "nlls": WeightSet("measured", "analysis/force/baseline/nlls_controls.npz",
                       "Direct force-space calibration for a measured tire and family."),
-    "hierarchical": WeightSet("hierarchical", "analysis/r20_hierarchical/hierarchical_model.npz",
+    "hierarchical": WeightSet("hierarchical", "analysis/force/hierarchy/hierarchical_model.npz",
                               "Default geometry estimate for an unmeasured R20 setup. Huber cutoff 4.5%."),
-    "pooled": WeightSet("pooled", "analysis/r20/regularized_model.npz",
+    "pooled": WeightSet("pooled", "analysis/force/baseline/regularized_model.npz",
                         "Geometry-independent regularized NLLS control for an unseen setup."),
-    "rbf": WeightSet("rbf", "analysis/r20/regularized_model.npz",
+    "rbf": WeightSet("rbf", "analysis/force/baseline/regularized_model.npz",
                      "Regularized tire-level geometry model for comparison with the hierarchy."),
-    "hierarchical_l2": WeightSet("hierarchical", "analysis/r20_hierarchical/hier_l2.npz",
+    "hierarchical_l2": WeightSet("hierarchical", "analysis/force/hierarchy/hier_l2.npz",
                                  "Squared-loss comparison, especially for combined longitudinal force."),
-    "whole_size_candidate": WeightSet("hierarchical", "analysis/r20_geometry_tuning/whole_size_candidate.npz",
+    "whole_size_candidate": WeightSet("hierarchical", "analysis/force/tuning/whole_size_candidate.npz",
                                       "Exploratory whole-size challenger. Huber cutoff 1.25%."),
-    "rim_candidate": WeightSet("hierarchical", "analysis/r20_geometry_tuning/rim_candidate.npz",
+    "rim_candidate": WeightSet("hierarchical", "analysis/force/tuning/rim_candidate.npz",
                                 "Exploratory rim-width challenger for a known size. Huber cutoff 14%."),
 }
 PREFIXES = {"lateral": "lat_", "longitudinal": "long_", "gx": "GX_", "gy": "GY_"}

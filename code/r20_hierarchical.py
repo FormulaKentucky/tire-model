@@ -1,6 +1,5 @@
 """Hierarchical R20 Pacejka inference. NumPy is the only runtime dependency."""
 from collections.abc import Mapping
-from pathlib import Path
 
 import numpy as np
 
@@ -158,7 +157,10 @@ class R20HierarchicalModel:
         if pressure_aware:
             if path is not None:
                 raise ValueError("choose a model path or pressure_aware=True")
-            path = Path(__file__).resolve().parents[1] / "analysis" / "r20_pressure" / "pressure_compact.npz"
+            raise ValueError(
+                "the retired pressure-conditioned checkpoint is available in Git at "
+                "825580e:analysis/r20_pressure/pressure_compact.npz; pass its path explicitly"
+            )
         elif path is None:
             from r20_runtime import load_weights
 

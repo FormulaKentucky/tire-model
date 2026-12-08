@@ -367,7 +367,7 @@ def fit_split(train, test, controls, protocol, name):
 
 def benchmark(data, out, workers, protocol):
     out.mkdir(parents=True, exist_ok=True)
-    with np.load(ROOT / "analysis/r20/nlls_controls.npz") as stored:
+    with np.load(ROOT / "analysis/force/baseline/nlls_controls.npz") as stored:
         controls = {sid: stored[sid][:fp.N_FITTED[spec.family]] for sid, spec in SPECS.items()}
     with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork")) as pool:
         jobs = [pool.submit(prepare, sid, data, controls) for sid in SPECS]
@@ -386,15 +386,15 @@ def benchmark(data, out, workers, protocol):
     write_csv(out / f"{protocol}.csv", [record for rows, _, _ in results for record in rows])
     (out / f"{protocol}_optimizer.json").write_text(json.dumps([d for _, d, _ in results], indent=2))
     if protocol == "all_fit":
-        for name, weights in results[0][2].items():
-            filename = "hierarchical_model.npz" if name == "hier_huber" else f"{name}.npz"
-            np.savez(out / filename, **weights)
+        models = results[0][2]
+        np.savez(out / "hierarchical_model.npz", **models["hier_huber"])
+        np.savez(out / "hier_l2.npz", **models["hier_l2"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_hierarchical")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/force/hierarchy")
     parser.add_argument("--protocol", choices=("all_fit", "holdout_size", "holdout_configuration"),
                         required=True)
     parser.add_argument("--workers", type=int, default=4)

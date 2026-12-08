@@ -91,7 +91,7 @@ def plot_transfer(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_pressure_residual")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/pressure/analytical_residual")
     args = parser.parse_args()
     plot_curves(args.out, curve_rows(args.out))
     plot_transfer(args.out)

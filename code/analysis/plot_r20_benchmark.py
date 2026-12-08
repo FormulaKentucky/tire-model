@@ -11,12 +11,13 @@ import numpy as np
 
 from r20_benchmark import ROOT, load_record, SPECS
 import r20_geometry as rg
+import r20_hierarchical as rh
 
 FAMILY_TITLES = ("Lateral", "Longitudinal", "Combined Fx (Gx)", "Combined Fy (Gy)")
-COLORS = {"shipped_nlls": "#718096", "checkpoint": "#b65522", "direct_nlls": "#166d67",
+COLORS = {"shipped_vector": "#718096", "direct_nlls": "#166d67", "hierarchy": "#527db4",
           "pooled": "#718096", "rbf_force": "#527db4", "rbf_distilled": "#166d67",
           "pooled_prior": "#527db4", "rbf_distilled_prior": "#166d67"}
-LABELS = {"shipped_nlls": "Shipped NLLS", "checkpoint": "Archived PINN",
+LABELS = {"shipped_vector": "Embedded coefficients", "hierarchy": "Current hierarchy",
           "direct_nlls": "Direct NLLS", "pooled": "Fold-trained pooled NLLS",
           "rbf_force": "Force-only RBF PINN", "rbf_distilled": "NLLS-distilled RBF PINN",
           "pooled_prior": "Pooled NLLS with prior", "rbf_distilled_prior": "Distilled PINN with prior"}
@@ -60,12 +61,9 @@ def plot_scores(out, rows, title, subtitle, methods, filename):
 
 def plot_sweeps(out, data_dir):
     tag = "205X70_R20_70"
-    model = rg.R20GeometryModel(out / "regularized_model.npz")
+    model = rh.R20HierarchicalModel()
     with np.load(out / "nlls_controls.npz") as vectors:
         controls = dict(vectors)
-    with np.load(ROOT / "pinn" / "pinn_weights.npz") as weights:
-        archive = dict(weights)
-    colors = {**COLORS, "rbf_distilled": "#527db4"}
     fig, axes = plt.subplots(2, 2, figsize=(11, 7.2), layout="constrained")
     fig.suptitle("Representative 20.5×7.0 R20 force sweeps on a 7 in rim",
                  fontsize=16, fontweight="bold")
@@ -85,26 +83,22 @@ def plot_sweeps(out, data_dir):
         if record.family in rg.CARRIER:
             v = controls[SPECS[record.sid].depends_on]
             pure = record.with_carrier(v[:-2], v[-1])
-        arch = (rg.checkpoint_params(archive, record.family, record.geometry)
-                if not lateral else None)
-        pred = {"shipped_nlls": record.predict(record.baseline),
+        pred = {"shipped_vector": record.predict(record.baseline),
                 "direct_nlls": pure.predict(controls[record.sid][:len(record.baseline)]),
-                "rbf_distilled": model.predict(record.family, record.geometry, fz,
-                                               slip_angle_deg=degrees,
-                                               camber_deg=np.rad2deg(np.arcsin(camber)),
-                                               slip_ratio=slip)}
-        if arch is not None:
-            pred["checkpoint"] = record.predict(arch)
+                "hierarchy": model.predict(record.family, record.geometry, fz,
+                                           slip_angle_deg=degrees,
+                                           camber_deg=np.rad2deg(np.arcsin(camber)),
+                                           slip_ratio=slip)}
         ax.scatter(x[idx], record.measured[idx], s=5, color="#243042", alpha=.22, linewidths=0)
         for method, y in pred.items():
             ax.plot(x_median, [np.median(y[group]) for group in groups],
-                    color=colors[method], linewidth=1.55, alpha=.9)
+                    color=COLORS[method], linewidth=1.55, alpha=.9)
         ax.set_title(f"{name} · median load {np.median(fz[idx]):.0f} N", loc="left", fontsize=11)
         ax.set_xlabel("Slip angle (deg)" if lateral else "Slip ratio")
         format_axis(ax, "Force (N)")
-    methods = ("shipped_nlls", "direct_nlls", "checkpoint", "rbf_distilled")
+    methods = ("shipped_vector", "direct_nlls", "hierarchy")
     handles = [plt.Line2D([], [], marker=".", linestyle="none", color="#243042", label="TTC data")]
-    handles += [plt.Line2D([], [], color=colors[m], label=LABELS[m]) for m in methods]
+    handles += [plt.Line2D([], [], color=COLORS[m], label=LABELS[m]) for m in methods]
     fig.legend(handles=handles, loc="outside lower center", ncols=5, frameon=False,
                title="Fit-set examples · model lines show medians in slip bins")
     fig.savefig(out / "force_sweeps.png", dpi=170)
@@ -112,7 +106,8 @@ def plot_sweeps(out, data_dir):
 
 
 def plot_16_inch_predictions(out):
-    model = rg.R20GeometryModel(out / "regularized_model.npz")
+    model = rh.R20HierarchicalModel()
+    pooled_model = rg.R20GeometryModel(out / "regularized_model.npz")
     slip = np.linspace(-.2, .2, 241)
     fig, axes = plt.subplots(1, 3, figsize=(11, 4.3), layout="constrained")
     fig.suptitle("16.0×7.5–10 R20 predictions at 900 N", fontsize=16, fontweight="bold")
@@ -123,7 +118,7 @@ def plot_16_inch_predictions(out):
             force = model.predict(family, geometry, 900, slip_angle_deg=slip_angle,
                                   camber_deg=1.0, slip_ratio=slip)
             ax.plot(slip, force, color=color, linewidth=2, label=f"{width / 10:g} in rim")
-        pooled = model.predict(family, geometry, 900, slip_angle_deg=slip_angle,
+        pooled = pooled_model.predict(family, geometry, 900, slip_angle_deg=slip_angle,
                                camber_deg=1.0, slip_ratio=slip, pooled=True)
         ax.plot(slip, pooled, color="#718096", linestyle="--", linewidth=1.5, label="Pooled with prior")
         ax.set_title(title, loc="left", fontsize=11)
@@ -146,21 +141,17 @@ def sweep_distance(mask, fz, alpha, camber, slip, prefix):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis" / "r20")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis" / "force" / "baseline")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     args = parser.parse_args()
     with (args.out / "accuracy.csv").open() as file:
         rows = list(csv.DictReader(file))
-    matched = [r for r in rows if r["protocol"] == "archive"]
-    matched += [r for r in rows if r["protocol"] == "refit" and r["method"] == "direct_nlls"
-                and r["family"] not in rg.CARRIER]
-    with (args.out / "archive_polish.csv").open() as file:
-        matched += [dict(r, method="direct_nlls") for r in csv.DictReader(file)]
+    matched = [r for r in rows if r["protocol"] == "refit"]
     with (args.out / "regularized_accuracy.csv").open() as file:
         rows.extend(csv.DictReader(file))
     plot_scores(args.out, matched, "Measured force benchmark",
-                "Full fit sets · all Gx and Gy bars use the same shipped pure-slip inputs",
-                ("shipped_nlls", "checkpoint", "direct_nlls"), "measured_benchmark.png")
+                "Fit-set scores · combined heads use refitted pure-slip inputs",
+                ("shipped_vector", "direct_nlls"), "measured_benchmark.png")
     plot_scores(args.out, [r for r in rows if r["protocol"] == "holdout_size"],
                 "Geometry transfer to a tire size omitted from training",
                 "Both rim widths omitted together · combined inputs also predicted",

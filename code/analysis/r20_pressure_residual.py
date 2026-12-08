@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from r20_benchmark import BANDS_PSI, ROOT, SPECS, Record, pressure_bands, row, write_csv
-from r20_pressure_strata import FOLDS, load_records, sweep_folds, with_scale
+from r20_pressure_data import FOLDS, load_records, sweep_folds, with_scale
 from r20_shared_pressure import fit_model, geometry_key
 import r20_geometry as rg
 import r20_hierarchical as rh
@@ -314,7 +314,7 @@ def benchmark(records, out, workers, protocol, geometry_base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_pressure_residual")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/pressure/analytical_residual")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--protocol", choices=PROTOCOLS, required=True)
     parser.add_argument("--geometry-baseline", action="store_true",

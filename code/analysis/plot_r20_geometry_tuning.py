@@ -70,7 +70,7 @@ def nested(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_geometry_tuning")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/force/tuning")
     args = parser.parse_args()
     cutoffs(args.out)
     nested(args.out)

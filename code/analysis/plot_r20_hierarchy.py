@@ -29,7 +29,7 @@ def axis_style(ax):
 
 
 def scores(out):
-    with (ROOT / "analysis/r20/regularized_accuracy.csv").open() as source:
+    with (ROOT / "analysis/force/baseline/regularized_accuracy.csv").open() as source:
         baseline = list(csv.DictReader(source))
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.7), layout="constrained")
     fig.suptitle("R20 force error on unseen configurations", fontsize=16, fontweight="bold")
@@ -83,7 +83,7 @@ def coefficients(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "analysis/r20_hierarchical")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis/force/hierarchy")
     args = parser.parse_args()
     scores(args.out)
     coefficients(args.out)
