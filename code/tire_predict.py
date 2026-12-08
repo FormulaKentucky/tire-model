@@ -9,8 +9,8 @@ Supersedes tire_model.py, whose hardcoded parameters are the stale
                      tire="16.0X7.5-10 R20 7.0")
 
 Parameters come from Calspan TTC Round 9 rig data, fitted through magic.py
-(William Young's physics) and embedded here as literals, so this module needs
-nothing but numpy.
+(William Young's physics). The original embedded calibration can be used
+from this single file with NumPy.
 
 HOW ACCURATE IS IT
 ------------------
@@ -49,17 +49,16 @@ GY_180X60_R20_60 is the worst fit at 18.3%. Its straight-line runs only swept
 slip angle from -6 to -3 degrees, so the G_y parameters there are poorly
 constrained. Calling combined_force on that tire emits a warning.
 
-UNTESTED TIRES
---------------
-get_params() raises for a tire that was not measured. A pooled fallback exists
--- one parameter set fitted across all tires -- and you can opt in with
-allow_fallback=True, but it is NOT validated for a size outside the dataset.
+R20 FORCE WEIGHTS
+-----------------
+Pass geometry=(overall diameter, section width, rim diameter, rim width) in
+inches for an unmeasured setup. The default for geometry input is the
+hierarchical force model. Use force_model_catalog() to inspect the named
+weight sets. Named models use the adjacent runtime bundle and NumPy modules.
 
-Leave-one-tire-out testing showed geometry-based prediction does not
-generalise from this dataset: on lateral and G_y a model that ignores geometry
-entirely beat one that uses it. With 6 tires across 3 sizes there is not
-enough spread to learn a size trend. Treat the fallback as "best available
-guess", not a prediction.
+Calls with just a named tire retain the embedded fit and legacy source
+selection. Model selection applies to forces. The moment APIs use their own
+measured calibration and fallback rules.
 
 SIGN CONVENTIONS
 ----------------
@@ -492,8 +491,29 @@ def _resolve(tire, family, allow_fallback, source="measured"):
     return np.concatenate([v, [diameter, F_z0]]), None
 
 
-def get_params(tire, family="lateral", allow_fallback=False):
-    """Fitted parameters for one tire and family, as a dict of name -> value."""
+def force_model_catalog():
+    """List named R20 force weight sets with their use cases and fit locations."""
+    from r20_runtime import catalog
+
+    return catalog()
+
+
+def force_model_coverage(tire=None, *, geometry=None):
+    """Report direct fit availability and nearest measured geometry by family."""
+    from r20_runtime import coverage
+
+    return coverage(tire, geometry)
+
+
+def get_params(tire=None, family="lateral", allow_fallback=False, *, model=None,
+               geometry=None):
+    """Return named tire-level coefficients. Hierarchical sweep terms are separate."""
+    if model is not None or geometry is not None:
+        from r20_runtime import parameters
+
+        if allow_fallback:
+            raise ValueError("choose a named force model or legacy allow_fallback")
+        return parameters(tire, geometry, family, "hierarchical" if model is None else model)
     v, _ = _resolve(tire, family, allow_fallback)
     return {n: float(x) for n, x in zip(PARAM_NAMES[family], v)}
 
@@ -612,9 +632,24 @@ def _gy(F_z, F_z0, s, alpha, gamma, p, mu_y):
 # Public API
 # ---------------------------------------------------------------------------
 
+def _model_forces(families, fz, angle, slip, camber, lambda_mu, tire, geometry,
+                  model, source, allow_fallback):
+    from r20_runtime import evaluate
+
+    if source != "measured" or allow_fallback:
+        raise ValueError("choose model/geometry or the legacy source and allow_fallback options")
+    name = "hierarchical" if model is None else model
+    return evaluate(families, fz, angle, slip, camber, lambda_mu,
+                    tire=tire, geometry=geometry, name=name)
+
+
 def lateral_force(F_z, slip_angle_deg, camber_deg=0.0, tire=None,
-                  lambda_mu=1.0, allow_fallback=False, source="measured"):
-    """Lateral force F_y in newtons. Pure slip (no slip ratio)."""
+                  lambda_mu=1.0, allow_fallback=False, source="measured", *,
+                  model=None, geometry=None):
+    """Pure lateral force in N. Supply geometry in inches for R20 transfer."""
+    if model is not None or geometry is not None:
+        return _model_forces(("lateral",), F_z, slip_angle_deg, 0.0, camber_deg,
+                             lambda_mu, tire, geometry, model, source, allow_fallback)[0]
     v, _ = _resolve(tire, "lateral", allow_fallback, source)
     p, F_z0 = _core(v, "lateral")
     alpha = np.tan(np.asarray(slip_angle_deg, dtype=float) * np.pi / 180.0)
@@ -624,8 +659,11 @@ def lateral_force(F_z, slip_angle_deg, camber_deg=0.0, tire=None,
 
 
 def longitudinal_force(F_z, slip_ratio, tire=None, lambda_mu=1.0,
-                       allow_fallback=False, source="measured"):
-    """Longitudinal force F_x in newtons. Pure slip (no slip angle)."""
+                       allow_fallback=False, source="measured", *, model=None, geometry=None):
+    """Pure longitudinal force in N. Supply geometry in inches for R20 transfer."""
+    if model is not None or geometry is not None:
+        return _model_forces(("longitudinal",), F_z, 0.0, slip_ratio, 0.0,
+                             lambda_mu, tire, geometry, model, source, allow_fallback)[0]
     v, _ = _resolve(tire, "longitudinal", allow_fallback, source)
     p, F_z0 = _core(v, "longitudinal")
     return _tm_long(np.asarray(F_z, dtype=float),
@@ -634,8 +672,12 @@ def longitudinal_force(F_z, slip_ratio, tire=None, lambda_mu=1.0,
 
 
 def combined_force(F_z, slip_angle_deg, slip_ratio, camber_deg=0.0, tire=None,
-                   lambda_mu=1.0, allow_fallback=False, source="measured"):
-    """Combined-slip forces. Returns (F_x, F_y) in newtons."""
+                   lambda_mu=1.0, allow_fallback=False, source="measured", *,
+                   model=None, geometry=None):
+    """Return (F_x, F_y) in N using one selected weight set for both pure and combined slip."""
+    if model is not None or geometry is not None:
+        return _model_forces(("gx", "gy"), F_z, slip_angle_deg, slip_ratio, camber_deg,
+                             lambda_mu, tire, geometry, model, source, allow_fallback)
     F_z = np.asarray(F_z, dtype=float)
     alpha = np.tan(np.asarray(slip_angle_deg, dtype=float) * np.pi / 180.0)
     gamma = np.sin(np.asarray(camber_deg, dtype=float) * np.pi / 180.0)

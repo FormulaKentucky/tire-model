@@ -43,7 +43,8 @@ CODE = ("magic.py", "fit_pipeline.py", "run_baseline.py", "run_spec_worker.py",
         "progress.py", "audit_literals.py", "verify_mx.py", "export_params.py",
         "export_bundle.py", "tire_predict.py", "USAGE.md", "DECISIONS.md",
         "verify_mz.py", "cross_family.py", "predict_longitudinal.py",
-        "train_pinn_export.py",
+        "train_pinn_export.py", "r20_runtime.py", "r20_geometry.py",
+        "r20_hierarchical.py", "r20_force_weights.npz",
         "NEXT_STEPS.md", "requirements.txt")
 ANALYSIS = ("mx_probe.py", "mx_variance.py", "mx_pressure.py",
             "mx_holdout.py", "mz_identifiability.py", "mz_first_pass.py")
@@ -174,32 +175,11 @@ Every other second pass takes **(n_segments, 6)** and indexes `[:, 0]`.
 Passing `(n_seg, 9)` instead raises IndexError above 9 segments and silently
 fits nonsense at or below 9.
 
-## Using the model (most people want only this)
+## Using the model
 
-`code/tire_predict.py` is standalone, numpy only, 42 KB, parameters embedded.
-
-    import tire_predict as tp
-
-    fx, fy = tp.combined_force(F_z=900, slip_angle_deg=4, slip_ratio=0.08,
-                               camber_deg=1, tire="16.0X7.5-10 R20 7.0",
-                               lambda_mu=1.0, source="pinn")
-    mx = tp.overturning_moment(900, 4, 1, tire=..., slip_ratio=0.08,
-                               source="pinn")
-    mz = tp.aligning_moment(900, 4, 0.0, 1, tire=...)
-
-`source` is `"measured"`, `"pinn"` or `"pooled"`. It ONLY decides the
-substitute when a tire has no measured fit for a family, which is just the two
-16.0X7.5-10 specs for longitudinal, G_x and G_y. A measured fit always wins, so
-a measured tire gives identical numbers under all three.
-
-`lambda_mu` is road roughness: it scales peak friction through both `mu_x` and
-`mu_y`, i.e. magic.py's `lambda_mu_x` and `lambda_mu_y`.
-
-`aligning_moment` ignores `source` and always uses NLLS, pooled for tires
-without their own M_z fit. No network was trained for M_z.
-
-`overturning_moment` takes an optional `slip_ratio`; pass it to get the
-combined-slip weighted M_x rather than the pure-slip value.
+See [code/USAGE.md](code/USAGE.md) for measured fits, named R20 force weight
+sets, and geometry predictions. Run the force predictor with NumPy and the
+bundled runtime files in the code directory.
 
 ## Layout
 
@@ -294,8 +274,8 @@ because they stack un-squeezed `(n,1)` columns.
     python tire_predict.py          # standalone model == magic.py (0.000e+00)
     python analysis/mz_first_pass.py
 
-`tire_predict.py` is standalone, numpy only, parameters embedded. It needs no
-other file in this bundle.
+The embedded force and moment calibration uses only NumPy. Named geometry
+models load the supplied runtime weight bundle.
 """
 
 

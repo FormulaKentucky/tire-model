@@ -1,0 +1,490 @@
+[
+  {
+    "pressure_blind/lateral": {
+      "initial_loss": 0.0009264735998972664,
+      "final_loss": 0.0008348458584153836,
+      "iterations": 69
+    },
+    "pressure_blind/longitudinal": {
+      "initial_loss": 0.0033073355410776634,
+      "final_loss": 0.003105551717621032,
+      "iterations": 43
+    },
+    "pressure_blind/gx": {
+      "initial_loss": 0.0035630485865993378,
+      "final_loss": 0.00330449629418067,
+      "iterations": 34
+    },
+    "pressure_blind/gy": {
+      "initial_loss": 0.004016300103677327,
+      "final_loss": 0.0035059633459828573,
+      "iterations": 84
+    },
+    "pressure_fixed_weight/lateral": {
+      "initial_loss": 0.0009264735998972664,
+      "final_loss": 0.0006383245225989613,
+      "iterations": 70
+    },
+    "pressure_fixed_weight/longitudinal": {
+      "initial_loss": 0.0033073355410776634,
+      "final_loss": 0.002576459906079787,
+      "iterations": 48
+    },
+    "pressure_fixed_weight/gx": {
+      "initial_loss": 0.0030645513525819593,
+      "final_loss": 0.002793064053825879,
+      "iterations": 32
+    },
+    "pressure_fixed_weight/gy": {
+      "initial_loss": 0.0038206328768940535,
+      "final_loss": 0.0031327176036721055,
+      "iterations": 83
+    },
+    "pressure_learned_weight/lateral": {
+      "initial_loss": 0.0009264735998972664,
+      "final_loss": 0.0006376649656699818,
+      "iterations": 68
+    },
+    "pressure_learned_weight/longitudinal": {
+      "initial_loss": 0.0033073355410776634,
+      "final_loss": 0.002575800431511123,
+      "iterations": 48
+    },
+    "pressure_learned_weight/gx": {
+      "initial_loss": 0.0030654243227830336,
+      "final_loss": 0.0027939490234441143,
+      "iterations": 34
+    },
+    "pressure_learned_weight/gy": {
+      "initial_loss": 0.0038205747442549,
+      "final_loss": 0.003131388271092778,
+      "iterations": 87
+    },
+    "pressure_geometry/lateral": {
+      "initial_loss": 0.0009264735998972664,
+      "final_loss": 0.0006266906025685645,
+      "iterations": 73
+    },
+    "pressure_geometry/longitudinal": {
+      "initial_loss": 0.0033073355410776634,
+      "final_loss": 0.0025585238174498865,
+      "iterations": 44
+    },
+    "pressure_geometry/gx": {
+      "initial_loss": 0.0030545632190861587,
+      "final_loss": 0.002780499161067758,
+      "iterations": 30
+    },
+    "pressure_geometry/gy": {
+      "initial_loss": 0.0038160074143368024,
+      "final_loss": 0.003110813736577425,
+      "iterations": 81
+    },
+    "pressure_compact_fixed/lateral": {
+      "initial_loss": 0.0009264735998972664,
+      "final_loss": 0.0006732804043902347,
+      "iterations": 65
+    },
+    "pressure_compact_fixed/longitudinal": {
+      "initial_loss": 0.0033073355410776634,
+      "final_loss": 0.0026378541061895296,
+      "iterations": 41
+    },
+    "pressure_compact_fixed/gx": {
+      "initial_loss": 0.00303338991631346,
+      "final_loss": 0.002773957718677819,
+      "iterations": 31
+    },
+    "pressure_compact_fixed/gy": {
+      "initial_loss": 0.0038624067991445037,
+      "final_loss": 0.0031943348215367354,
+      "iterations": 76
+    },
+    "pressure_compact/lateral": {
+      "initial_loss": 0.0009264735998972664,
+      "final_loss": 0.0006731100199650762,
+      "iterations": 57
+    },
+    "pressure_compact/longitudinal": {
+      "initial_loss": 0.0033073355410776634,
+      "final_loss": 0.0026378399161560333,
+      "iterations": 40
+    },
+    "pressure_compact/gx": {
+      "initial_loss": 0.0030332235360651895,
+      "final_loss": 0.0027738279024549202,
+      "iterations": 33
+    },
+    "pressure_compact/gy": {
+      "initial_loss": 0.0038599043363056933,
+      "final_loss": 0.0031923555995378716,
+      "iterations": 74
+    }
+  },
+  {
+    "pressure_blind/lateral": {
+      "initial_loss": 0.0011477250013186338,
+      "final_loss": 0.001076526295500925,
+      "iterations": 66
+    },
+    "pressure_blind/longitudinal": {
+      "initial_loss": 0.003982021487369386,
+      "final_loss": 0.0038150187522946093,
+      "iterations": 39
+    },
+    "pressure_blind/gx": {
+      "initial_loss": 0.003748882850415686,
+      "final_loss": 0.003483270252964787,
+      "iterations": 35
+    },
+    "pressure_blind/gy": {
+      "initial_loss": 0.004232593575150181,
+      "final_loss": 0.003679318715397746,
+      "iterations": 74
+    },
+    "pressure_fixed_weight/lateral": {
+      "initial_loss": 0.0011477250013186338,
+      "final_loss": 0.0007369042354957243,
+      "iterations": 75
+    },
+    "pressure_fixed_weight/longitudinal": {
+      "initial_loss": 0.003982021487369386,
+      "final_loss": 0.0025580941940306027,
+      "iterations": 52
+    },
+    "pressure_fixed_weight/gx": {
+      "initial_loss": 0.0035249222386975173,
+      "final_loss": 0.0030605970994030058,
+      "iterations": 35
+    },
+    "pressure_fixed_weight/gy": {
+      "initial_loss": 0.004142579122888808,
+      "final_loss": 0.0032580276725793227,
+      "iterations": 90
+    },
+    "pressure_learned_weight/lateral": {
+      "initial_loss": 0.0011477250013186338,
+      "final_loss": 0.000734449700160264,
+      "iterations": 78
+    },
+    "pressure_learned_weight/longitudinal": {
+      "initial_loss": 0.003982021487369386,
+      "final_loss": 0.0025570227735472644,
+      "iterations": 52
+    },
+    "pressure_learned_weight/gx": {
+      "initial_loss": 0.0035259223084307388,
+      "final_loss": 0.0030613633447569913,
+      "iterations": 36
+    },
+    "pressure_learned_weight/gy": {
+      "initial_loss": 0.004146620871941648,
+      "final_loss": 0.0032583114705486632,
+      "iterations": 88
+    },
+    "pressure_geometry/lateral": {
+      "initial_loss": 0.0011477250013186338,
+      "final_loss": 0.0007085289416096193,
+      "iterations": 81
+    },
+    "pressure_geometry/longitudinal": {
+      "initial_loss": 0.003982021487369386,
+      "final_loss": 0.0025398050676890536,
+      "iterations": 54
+    },
+    "pressure_geometry/gx": {
+      "initial_loss": 0.0035268841276447677,
+      "final_loss": 0.0030622509975608697,
+      "iterations": 32
+    },
+    "pressure_geometry/gy": {
+      "initial_loss": 0.004163390343545425,
+      "final_loss": 0.003230280897380149,
+      "iterations": 90
+    },
+    "pressure_compact_fixed/lateral": {
+      "initial_loss": 0.0011477250013186338,
+      "final_loss": 0.0008061683495903804,
+      "iterations": 71
+    },
+    "pressure_compact_fixed/longitudinal": {
+      "initial_loss": 0.003982021487369386,
+      "final_loss": 0.002602327663223001,
+      "iterations": 46
+    },
+    "pressure_compact_fixed/gx": {
+      "initial_loss": 0.0034762569643515136,
+      "final_loss": 0.0030533677542316723,
+      "iterations": 31
+    },
+    "pressure_compact_fixed/gy": {
+      "initial_loss": 0.004158288732593382,
+      "final_loss": 0.003363325413581989,
+      "iterations": 90
+    },
+    "pressure_compact/lateral": {
+      "initial_loss": 0.0011477250013186338,
+      "final_loss": 0.0008056446126762098,
+      "iterations": 71
+    },
+    "pressure_compact/longitudinal": {
+      "initial_loss": 0.003982021487369386,
+      "final_loss": 0.002601489188728105,
+      "iterations": 47
+    },
+    "pressure_compact/gx": {
+      "initial_loss": 0.0034752208503742105,
+      "final_loss": 0.0030523600949750075,
+      "iterations": 34
+    },
+    "pressure_compact/gy": {
+      "initial_loss": 0.0041585119370601544,
+      "final_loss": 0.003361638583473792,
+      "iterations": 82
+    }
+  },
+  {
+    "pressure_blind/lateral": {
+      "initial_loss": 0.0014480748202510656,
+      "final_loss": 0.0013339416001917307,
+      "iterations": 68
+    },
+    "pressure_blind/longitudinal": {
+      "initial_loss": 0.004341852391189432,
+      "final_loss": 0.004151499307410939,
+      "iterations": 41
+    },
+    "pressure_blind/gx": {
+      "initial_loss": 0.0038854082437141555,
+      "final_loss": 0.0036506141115059793,
+      "iterations": 30
+    },
+    "pressure_blind/gy": {
+      "initial_loss": 0.004880849312100086,
+      "final_loss": 0.004188183444510015,
+      "iterations": 82
+    },
+    "pressure_fixed_weight/lateral": {
+      "initial_loss": 0.0014480748202510656,
+      "final_loss": 0.0007399063360092442,
+      "iterations": 88
+    },
+    "pressure_fixed_weight/longitudinal": {
+      "initial_loss": 0.004341852391189432,
+      "final_loss": 0.0021752145309983633,
+      "iterations": 53
+    },
+    "pressure_fixed_weight/gx": {
+      "initial_loss": 0.003353509375475745,
+      "final_loss": 0.002864924249801131,
+      "iterations": 39
+    },
+    "pressure_fixed_weight/gy": {
+      "initial_loss": 0.004656061259855996,
+      "final_loss": 0.003329541490988593,
+      "iterations": 90
+    },
+    "pressure_learned_weight/lateral": {
+      "initial_loss": 0.0014480748202510656,
+      "final_loss": 0.0007368511039805041,
+      "iterations": 90
+    },
+    "pressure_learned_weight/longitudinal": {
+      "initial_loss": 0.004341852391189432,
+      "final_loss": 0.0021742157858624577,
+      "iterations": 55
+    },
+    "pressure_learned_weight/gx": {
+      "initial_loss": 0.0033532163646637133,
+      "final_loss": 0.0028627114263177805,
+      "iterations": 40
+    },
+    "pressure_learned_weight/gy": {
+      "initial_loss": 0.004659714306597436,
+      "final_loss": 0.0033267602777722525,
+      "iterations": 88
+    },
+    "pressure_geometry/lateral": {
+      "initial_loss": 0.0014480748202510656,
+      "final_loss": 0.00070090331534766,
+      "iterations": 89
+    },
+    "pressure_geometry/longitudinal": {
+      "initial_loss": 0.004341852391189432,
+      "final_loss": 0.0021659831438205403,
+      "iterations": 59
+    },
+    "pressure_geometry/gx": {
+      "initial_loss": 0.0033603939692987044,
+      "final_loss": 0.0028628076498601763,
+      "iterations": 41
+    },
+    "pressure_geometry/gy": {
+      "initial_loss": 0.004652286386417121,
+      "final_loss": 0.0032533977414906613,
+      "iterations": 90
+    },
+    "pressure_compact_fixed/lateral": {
+      "initial_loss": 0.0014480748202510656,
+      "final_loss": 0.0008956745095778123,
+      "iterations": 75
+    },
+    "pressure_compact_fixed/longitudinal": {
+      "initial_loss": 0.004341852391189432,
+      "final_loss": 0.002329640882717916,
+      "iterations": 52
+    },
+    "pressure_compact_fixed/gx": {
+      "initial_loss": 0.003208578316938368,
+      "final_loss": 0.002848203851642797,
+      "iterations": 37
+    },
+    "pressure_compact_fixed/gy": {
+      "initial_loss": 0.004710836547697194,
+      "final_loss": 0.003499759205622875,
+      "iterations": 79
+    },
+    "pressure_compact/lateral": {
+      "initial_loss": 0.0014480748202510656,
+      "final_loss": 0.0008941221232070494,
+      "iterations": 75
+    },
+    "pressure_compact/longitudinal": {
+      "initial_loss": 0.004341852391189432,
+      "final_loss": 0.0023226261026214104,
+      "iterations": 49
+    },
+    "pressure_compact/gx": {
+      "initial_loss": 0.003214349472043621,
+      "final_loss": 0.0028521283423472653,
+      "iterations": 38
+    },
+    "pressure_compact/gy": {
+      "initial_loss": 0.004710073058888625,
+      "final_loss": 0.003496288525782467,
+      "iterations": 84
+    }
+  },
+  {
+    "pressure_blind/lateral": {
+      "initial_loss": 0.0011317553591626958,
+      "final_loss": 0.0010292514841842102,
+      "iterations": 67
+    },
+    "pressure_blind/longitudinal": {
+      "initial_loss": 0.003404054913784179,
+      "final_loss": 0.003242985339131241,
+      "iterations": 43
+    },
+    "pressure_blind/gx": {
+      "initial_loss": 0.003585823381946801,
+      "final_loss": 0.003243907369747599,
+      "iterations": 34
+    },
+    "pressure_blind/gy": {
+      "initial_loss": 0.003957957918593678,
+      "final_loss": 0.00334167197539566,
+      "iterations": 75
+    },
+    "pressure_fixed_weight/lateral": {
+      "initial_loss": 0.0011317553591626958,
+      "final_loss": 0.0007676009461142384,
+      "iterations": 78
+    },
+    "pressure_fixed_weight/longitudinal": {
+      "initial_loss": 0.003404054913784179,
+      "final_loss": 0.002701265878681668,
+      "iterations": 46
+    },
+    "pressure_fixed_weight/gx": {
+      "initial_loss": 0.0035732268673206373,
+      "final_loss": 0.0031143802385726798,
+      "iterations": 34
+    },
+    "pressure_fixed_weight/gy": {
+      "initial_loss": 0.003945802985432583,
+      "final_loss": 0.0031317835739564834,
+      "iterations": 90
+    },
+    "pressure_learned_weight/lateral": {
+      "initial_loss": 0.0011317553591626958,
+      "final_loss": 0.0007664210713343436,
+      "iterations": 78
+    },
+    "pressure_learned_weight/longitudinal": {
+      "initial_loss": 0.003404054913784179,
+      "final_loss": 0.0027011227448544353,
+      "iterations": 46
+    },
+    "pressure_learned_weight/gx": {
+      "initial_loss": 0.0035743620428279927,
+      "final_loss": 0.0031137657193244495,
+      "iterations": 35
+    },
+    "pressure_learned_weight/gy": {
+      "initial_loss": 0.003947244163561215,
+      "final_loss": 0.0031310534764111084,
+      "iterations": 90
+    },
+    "pressure_geometry/lateral": {
+      "initial_loss": 0.0011317553591626958,
+      "final_loss": 0.0007498802806998881,
+      "iterations": 74
+    },
+    "pressure_geometry/longitudinal": {
+      "initial_loss": 0.003404054913784179,
+      "final_loss": 0.0026951741778027207,
+      "iterations": 49
+    },
+    "pressure_geometry/gx": {
+      "initial_loss": 0.003585498283164215,
+      "final_loss": 0.003111506707074006,
+      "iterations": 35
+    },
+    "pressure_geometry/gy": {
+      "initial_loss": 0.00395374197320751,
+      "final_loss": 0.0031139053191768834,
+      "iterations": 90
+    },
+    "pressure_compact_fixed/lateral": {
+      "initial_loss": 0.0011317553591626958,
+      "final_loss": 0.0008291236683900771,
+      "iterations": 76
+    },
+    "pressure_compact_fixed/longitudinal": {
+      "initial_loss": 0.003404054913784179,
+      "final_loss": 0.002790043168749439,
+      "iterations": 50
+    },
+    "pressure_compact_fixed/gx": {
+      "initial_loss": 0.0034464302489771977,
+      "final_loss": 0.0030557259652473725,
+      "iterations": 34
+    },
+    "pressure_compact_fixed/gy": {
+      "initial_loss": 0.003915852491918805,
+      "final_loss": 0.0031940811599735146,
+      "iterations": 85
+    },
+    "pressure_compact/lateral": {
+      "initial_loss": 0.0011317553591626958,
+      "final_loss": 0.000828733752702046,
+      "iterations": 76
+    },
+    "pressure_compact/longitudinal": {
+      "initial_loss": 0.003404054913784179,
+      "final_loss": 0.0027864952179172007,
+      "iterations": 48
+    },
+    "pressure_compact/gx": {
+      "initial_loss": 0.0034516783870753415,
+      "final_loss": 0.0030595549130552537,
+      "iterations": 35
+    },
+    "pressure_compact/gy": {
+      "initial_loss": 0.003916048836995159,
+      "final_loss": 0.003194012111779411,
+      "iterations": 86
+    }
+  }
+]

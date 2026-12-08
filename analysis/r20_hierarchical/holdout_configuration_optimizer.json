@@ -1,0 +1,614 @@
+[
+  {
+    "flat_l2/lateral": {
+      "initial_loss": 0.0010227203956874715,
+      "final_loss": 0.0009355737084579212,
+      "iterations": 51
+    },
+    "flat_l2/longitudinal": {
+      "initial_loss": 0.004381659465146275,
+      "final_loss": 0.004346206411131143,
+      "iterations": 44
+    },
+    "flat_l2/gx": {
+      "initial_loss": 0.004090554355170919,
+      "final_loss": 0.003829758608891993,
+      "iterations": 36
+    },
+    "flat_l2/gy": {
+      "initial_loss": 0.005355320954271151,
+      "final_loss": 0.004983248776435345,
+      "iterations": 54
+    },
+    "flat_huber/lateral": {
+      "initial_loss": 0.0008959871125956203,
+      "final_loss": 0.0008350204796844305,
+      "iterations": 51
+    },
+    "flat_huber/longitudinal": {
+      "initial_loss": 0.002951813054520083,
+      "final_loss": 0.0029275632288215765,
+      "iterations": 42
+    },
+    "flat_huber/gx": {
+      "initial_loss": 0.002819505057130717,
+      "final_loss": 0.002680180595664632,
+      "iterations": 29
+    },
+    "flat_huber/gy": {
+      "initial_loss": 0.003263451966846886,
+      "final_loss": 0.0030665387341105377,
+      "iterations": 61
+    },
+    "hier_l2/lateral": {
+      "initial_loss": 0.0012904112286478682,
+      "final_loss": 0.0011645776899422851,
+      "iterations": 65
+    },
+    "hier_l2/longitudinal": {
+      "initial_loss": 0.005510233841330602,
+      "final_loss": 0.005213429792900961,
+      "iterations": 56
+    },
+    "hier_l2/gx": {
+      "initial_loss": 0.005144641987390449,
+      "final_loss": 0.0046455740166989135,
+      "iterations": 40
+    },
+    "hier_l2/gy": {
+      "initial_loss": 0.006753355935434549,
+      "final_loss": 0.005863449584538749,
+      "iterations": 65
+    },
+    "hier_huber_no_targets/lateral": {
+      "initial_loss": 0.0011199838907445254,
+      "final_loss": 0.0010330612742266972,
+      "iterations": 64
+    },
+    "hier_huber_no_targets/longitudinal": {
+      "initial_loss": 0.0036897663181501036,
+      "final_loss": 0.0035527562695362508,
+      "iterations": 38
+    },
+    "hier_huber_no_targets/gx": {
+      "initial_loss": 0.0035389019226358593,
+      "final_loss": 0.003249124040230108,
+      "iterations": 42
+    },
+    "hier_huber_no_targets/gy": {
+      "initial_loss": 0.004082936514717744,
+      "final_loss": 0.003607582792646987,
+      "iterations": 65
+    },
+    "hier_huber/lateral": {
+      "initial_loss": 0.0011319946247830544,
+      "final_loss": 0.0010436729018997214,
+      "iterations": 58
+    },
+    "hier_huber/longitudinal": {
+      "initial_loss": 0.0037229258280478635,
+      "final_loss": 0.0035765789987434074,
+      "iterations": 42
+    },
+    "hier_huber/gx": {
+      "initial_loss": 0.003578469531487643,
+      "final_loss": 0.0033447401914336672,
+      "iterations": 30
+    },
+    "hier_huber/gy": {
+      "initial_loss": 0.004120978389044447,
+      "final_loss": 0.0036385605078077927,
+      "iterations": 65
+    }
+  },
+  {
+    "flat_l2/lateral": {
+      "initial_loss": 0.0010897297236436326,
+      "final_loss": 0.0010028880115930008,
+      "iterations": 65
+    },
+    "flat_l2/longitudinal": {
+      "initial_loss": 0.004381659465146275,
+      "final_loss": 0.004346206411131143,
+      "iterations": 44
+    },
+    "flat_l2/gx": {
+      "initial_loss": 0.004090554355170919,
+      "final_loss": 0.003829758608891993,
+      "iterations": 36
+    },
+    "flat_l2/gy": {
+      "initial_loss": 0.005413602177339908,
+      "final_loss": 0.005035252705413738,
+      "iterations": 64
+    },
+    "flat_huber/lateral": {
+      "initial_loss": 0.0009371045013340321,
+      "final_loss": 0.0008774710097604966,
+      "iterations": 56
+    },
+    "flat_huber/longitudinal": {
+      "initial_loss": 0.002951813054520083,
+      "final_loss": 0.0029275632288215765,
+      "iterations": 42
+    },
+    "flat_huber/gx": {
+      "initial_loss": 0.002819505057130717,
+      "final_loss": 0.002680180595664632,
+      "iterations": 29
+    },
+    "flat_huber/gy": {
+      "initial_loss": 0.003286729005924873,
+      "final_loss": 0.0030886194010695573,
+      "iterations": 58
+    },
+    "hier_l2/lateral": {
+      "initial_loss": 0.0013759595233562316,
+      "final_loss": 0.0012473643638673602,
+      "iterations": 63
+    },
+    "hier_l2/longitudinal": {
+      "initial_loss": 0.005510233841330602,
+      "final_loss": 0.005213429792900961,
+      "iterations": 56
+    },
+    "hier_l2/gx": {
+      "initial_loss": 0.005144641987390449,
+      "final_loss": 0.0046455740166989135,
+      "iterations": 40
+    },
+    "hier_l2/gy": {
+      "initial_loss": 0.006831942160484455,
+      "final_loss": 0.005915637251010009,
+      "iterations": 65
+    },
+    "hier_huber_no_targets/lateral": {
+      "initial_loss": 0.00117138062666754,
+      "final_loss": 0.001086227853948388,
+      "iterations": 62
+    },
+    "hier_huber_no_targets/longitudinal": {
+      "initial_loss": 0.0036897663181501036,
+      "final_loss": 0.0035527562695362508,
+      "iterations": 38
+    },
+    "hier_huber_no_targets/gx": {
+      "initial_loss": 0.0035389019226358593,
+      "final_loss": 0.003249124040230108,
+      "iterations": 42
+    },
+    "hier_huber_no_targets/gy": {
+      "initial_loss": 0.0041117869544073345,
+      "final_loss": 0.0036284419869609024,
+      "iterations": 65
+    },
+    "hier_huber/lateral": {
+      "initial_loss": 0.0011851779954692309,
+      "final_loss": 0.0010974134995903125,
+      "iterations": 65
+    },
+    "hier_huber/longitudinal": {
+      "initial_loss": 0.0037229258280478635,
+      "final_loss": 0.0035765789987434074,
+      "iterations": 42
+    },
+    "hier_huber/gx": {
+      "initial_loss": 0.003578469531487643,
+      "final_loss": 0.0033447401914336672,
+      "iterations": 30
+    },
+    "hier_huber/gy": {
+      "initial_loss": 0.004150015636217346,
+      "final_loss": 0.0036600880465170946,
+      "iterations": 65
+    }
+  },
+  {
+    "flat_l2/lateral": {
+      "initial_loss": 0.000995410772624079,
+      "final_loss": 0.0009448133588143495,
+      "iterations": 45
+    },
+    "flat_l2/longitudinal": {
+      "initial_loss": 0.003965856477795122,
+      "final_loss": 0.003929004578080595,
+      "iterations": 38
+    },
+    "flat_l2/gx": {
+      "initial_loss": 0.003957633936081232,
+      "final_loss": 0.0036142451082189758,
+      "iterations": 38
+    },
+    "flat_l2/gy": {
+      "initial_loss": 0.0048340621955067125,
+      "final_loss": 0.004532936274224736,
+      "iterations": 58
+    },
+    "flat_huber/lateral": {
+      "initial_loss": 0.0008887325686035982,
+      "final_loss": 0.000852312282641289,
+      "iterations": 47
+    },
+    "flat_huber/longitudinal": {
+      "initial_loss": 0.0027578834530011635,
+      "final_loss": 0.0027465811738184806,
+      "iterations": 28
+    },
+    "flat_huber/gx": {
+      "initial_loss": 0.0027863025655505535,
+      "final_loss": 0.0026190650112045324,
+      "iterations": 26
+    },
+    "flat_huber/gy": {
+      "initial_loss": 0.0030447544432303866,
+      "final_loss": 0.002854991244154099,
+      "iterations": 50
+    },
+    "hier_l2/lateral": {
+      "initial_loss": 0.0012595256202705576,
+      "final_loss": 0.0011766493227418435,
+      "iterations": 65
+    },
+    "hier_l2/longitudinal": {
+      "initial_loss": 0.004989086112280935,
+      "final_loss": 0.004664725449014842,
+      "iterations": 55
+    },
+    "hier_l2/gx": {
+      "initial_loss": 0.0049058993686169,
+      "final_loss": 0.004292526184979667,
+      "iterations": 37
+    },
+    "hier_l2/gy": {
+      "initial_loss": 0.0060963169547130665,
+      "final_loss": 0.005269582890242285,
+      "iterations": 65
+    },
+    "hier_huber_no_targets/lateral": {
+      "initial_loss": 0.0011109157107544977,
+      "final_loss": 0.0010544329694424232,
+      "iterations": 60
+    },
+    "hier_huber_no_targets/longitudinal": {
+      "initial_loss": 0.003447354316251454,
+      "final_loss": 0.0032902020133695705,
+      "iterations": 42
+    },
+    "hier_huber_no_targets/gx": {
+      "initial_loss": 0.0034676385975297235,
+      "final_loss": 0.0031208345432193188,
+      "iterations": 37
+    },
+    "hier_huber_no_targets/gy": {
+      "initial_loss": 0.003809075654680737,
+      "final_loss": 0.0033029518985001802,
+      "iterations": 65
+    },
+    "hier_huber/lateral": {
+      "initial_loss": 0.0011261778652449568,
+      "final_loss": 0.0010662238886418652,
+      "iterations": 61
+    },
+    "hier_huber/longitudinal": {
+      "initial_loss": 0.0034791198312884865,
+      "final_loss": 0.003313388068923486,
+      "iterations": 38
+    },
+    "hier_huber/gx": {
+      "initial_loss": 0.003541384695398163,
+      "final_loss": 0.0032585480914250203,
+      "iterations": 29
+    },
+    "hier_huber/gy": {
+      "initial_loss": 0.0038389241266824944,
+      "final_loss": 0.0033256479207481727,
+      "iterations": 62
+    }
+  },
+  {
+    "flat_l2/lateral": {
+      "initial_loss": 0.0011160444802560457,
+      "final_loss": 0.001004278377724554,
+      "iterations": 51
+    },
+    "flat_l2/longitudinal": {
+      "initial_loss": 0.004432245635432006,
+      "final_loss": 0.004390714428567546,
+      "iterations": 35
+    },
+    "flat_l2/gx": {
+      "initial_loss": 0.004015449714007952,
+      "final_loss": 0.0037164397957004784,
+      "iterations": 32
+    },
+    "flat_l2/gy": {
+      "initial_loss": 0.005293329091204395,
+      "final_loss": 0.004779288418388084,
+      "iterations": 65
+    },
+    "flat_huber/lateral": {
+      "initial_loss": 0.0009581581962785753,
+      "final_loss": 0.0008827897892627732,
+      "iterations": 54
+    },
+    "flat_huber/longitudinal": {
+      "initial_loss": 0.002952576118211883,
+      "final_loss": 0.002922341295572969,
+      "iterations": 34
+    },
+    "flat_huber/gx": {
+      "initial_loss": 0.002797149136657129,
+      "final_loss": 0.002650107950576844,
+      "iterations": 27
+    },
+    "flat_huber/gy": {
+      "initial_loss": 0.0032242147196672685,
+      "final_loss": 0.002987748823093412,
+      "iterations": 58
+    },
+    "hier_l2/lateral": {
+      "initial_loss": 0.0014092200360367557,
+      "final_loss": 0.0012487695785386884,
+      "iterations": 65
+    },
+    "hier_l2/longitudinal": {
+      "initial_loss": 0.005572225918411746,
+      "final_loss": 0.005256785853283437,
+      "iterations": 51
+    },
+    "hier_l2/gx": {
+      "initial_loss": 0.005034300170525982,
+      "final_loss": 0.004493162329197912,
+      "iterations": 40
+    },
+    "hier_l2/gy": {
+      "initial_loss": 0.006707877681241225,
+      "final_loss": 0.005550056108094224,
+      "iterations": 65
+    },
+    "hier_huber_no_targets/lateral": {
+      "initial_loss": 0.0011976977453482189,
+      "final_loss": 0.001091308797805876,
+      "iterations": 63
+    },
+    "hier_huber_no_targets/longitudinal": {
+      "initial_loss": 0.0036907201477648535,
+      "final_loss": 0.0035362342246095134,
+      "iterations": 38
+    },
+    "hier_huber_no_targets/gx": {
+      "initial_loss": 0.003515298432751835,
+      "final_loss": 0.0032074141969134864,
+      "iterations": 35
+    },
+    "hier_huber_no_targets/gy": {
+      "initial_loss": 0.0040472949102205065,
+      "final_loss": 0.0034593808371948475,
+      "iterations": 65
+    },
+    "hier_huber/lateral": {
+      "initial_loss": 0.0012118621810649167,
+      "final_loss": 0.00110259257781048,
+      "iterations": 59
+    },
+    "hier_huber/longitudinal": {
+      "initial_loss": 0.0037226390218865917,
+      "final_loss": 0.0035603182822458545,
+      "iterations": 37
+    },
+    "hier_huber/gx": {
+      "initial_loss": 0.003561066163946578,
+      "final_loss": 0.0033074142054831195,
+      "iterations": 36
+    },
+    "hier_huber/gy": {
+      "initial_loss": 0.0040809984709938695,
+      "final_loss": 0.0034891808274661487,
+      "iterations": 65
+    }
+  },
+  {
+    "flat_l2/lateral": {
+      "initial_loss": 0.0010135936932784628,
+      "final_loss": 0.0009411777696697696,
+      "iterations": 52
+    },
+    "flat_l2/longitudinal": {
+      "initial_loss": 0.004516475233690718,
+      "final_loss": 0.004486029896853855,
+      "iterations": 38
+    },
+    "flat_l2/gx": {
+      "initial_loss": 0.004739387498022961,
+      "final_loss": 0.0045063473759364365,
+      "iterations": 33
+    },
+    "flat_l2/gy": {
+      "initial_loss": 0.006090440696459049,
+      "final_loss": 0.005653156919377467,
+      "iterations": 65
+    },
+    "flat_huber/lateral": {
+      "initial_loss": 0.0008886846786020294,
+      "final_loss": 0.0008370419173022628,
+      "iterations": 51
+    },
+    "flat_huber/longitudinal": {
+      "initial_loss": 0.0030478349962983317,
+      "final_loss": 0.0030215890163193745,
+      "iterations": 34
+    },
+    "flat_huber/gx": {
+      "initial_loss": 0.0031567229009417594,
+      "final_loss": 0.0030408304233558777,
+      "iterations": 18
+    },
+    "flat_huber/gy": {
+      "initial_loss": 0.0036291435036853712,
+      "final_loss": 0.003410788594383921,
+      "iterations": 56
+    },
+    "hier_l2/lateral": {
+      "initial_loss": 0.0012811076018197974,
+      "final_loss": 0.0011741814244169324,
+      "iterations": 65
+    },
+    "hier_l2/longitudinal": {
+      "initial_loss": 0.005679610075826179,
+      "final_loss": 0.005363197614399103,
+      "iterations": 50
+    },
+    "hier_l2/gx": {
+      "initial_loss": 0.006033561044277678,
+      "final_loss": 0.0054432882916777645,
+      "iterations": 39
+    },
+    "hier_l2/gy": {
+      "initial_loss": 0.00767803716639552,
+      "final_loss": 0.006583819904824765,
+      "iterations": 65
+    },
+    "hier_huber_no_targets/lateral": {
+      "initial_loss": 0.0011108558482525368,
+      "final_loss": 0.0010362594476273188,
+      "iterations": 62
+    },
+    "hier_huber_no_targets/longitudinal": {
+      "initial_loss": 0.003809793745372915,
+      "final_loss": 0.0036693882713698194,
+      "iterations": 40
+    },
+    "hier_huber_no_targets/gx": {
+      "initial_loss": 0.003993667003765705,
+      "final_loss": 0.0037176020567739687,
+      "iterations": 34
+    },
+    "hier_huber_no_targets/gy": {
+      "initial_loss": 0.004541454341067105,
+      "final_loss": 0.00397493660498786,
+      "iterations": 62
+    },
+    "hier_huber/lateral": {
+      "initial_loss": 0.0011249713334742558,
+      "final_loss": 0.0010467734964842497,
+      "iterations": 65
+    },
+    "hier_huber/longitudinal": {
+      "initial_loss": 0.003843809779085697,
+      "final_loss": 0.003694877759081774,
+      "iterations": 40
+    },
+    "hier_huber/gx": {
+      "initial_loss": 0.003999556610479005,
+      "final_loss": 0.003759256548343953,
+      "iterations": 31
+    },
+    "hier_huber/gy": {
+      "initial_loss": 0.004580896597297394,
+      "final_loss": 0.004008234413890719,
+      "iterations": 62
+    }
+  },
+  {
+    "flat_l2/lateral": {
+      "initial_loss": 0.0010847427055989535,
+      "final_loss": 0.001019390918539873,
+      "iterations": 56
+    },
+    "flat_l2/longitudinal": {
+      "initial_loss": 0.004588369955306242,
+      "final_loss": 0.004550778699597044,
+      "iterations": 40
+    },
+    "flat_l2/gx": {
+      "initial_loss": 0.004707846877587011,
+      "final_loss": 0.004431820132955283,
+      "iterations": 31
+    },
+    "flat_l2/gy": {
+      "initial_loss": 0.005914543260314288,
+      "final_loss": 0.005463956739765179,
+      "iterations": 52
+    },
+    "flat_huber/lateral": {
+      "initial_loss": 0.0009394977275009808,
+      "final_loss": 0.0008916613171755473,
+      "iterations": 49
+    },
+    "flat_huber/longitudinal": {
+      "initial_loss": 0.003042171913299429,
+      "final_loss": 0.0030098742942179448,
+      "iterations": 37
+    },
+    "flat_huber/gx": {
+      "initial_loss": 0.003134604653149809,
+      "final_loss": 0.0029947673885911247,
+      "iterations": 24
+    },
+    "flat_huber/gy": {
+      "initial_loss": 0.0035315429861824013,
+      "final_loss": 0.0033037745299582225,
+      "iterations": 49
+    },
+    "hier_l2/lateral": {
+      "initial_loss": 0.001370622896550917,
+      "final_loss": 0.001269551752280267,
+      "iterations": 65
+    },
+    "hier_l2/longitudinal": {
+      "initial_loss": 0.005771140855335373,
+      "final_loss": 0.005516705475032774,
+      "iterations": 49
+    },
+    "hier_l2/gx": {
+      "initial_loss": 0.00586370345234093,
+      "final_loss": 0.005320357192521559,
+      "iterations": 38
+    },
+    "hier_l2/gy": {
+      "initial_loss": 0.007476988496498641,
+      "final_loss": 0.006381642117697453,
+      "iterations": 65
+    },
+    "hier_huber_no_targets/lateral": {
+      "initial_loss": 0.001174372159376226,
+      "final_loss": 0.0011040196518736594,
+      "iterations": 62
+    },
+    "hier_huber_no_targets/longitudinal": {
+      "initial_loss": 0.003802714891624287,
+      "final_loss": 0.0036906934408096385,
+      "iterations": 41
+    },
+    "hier_huber_no_targets/gx": {
+      "initial_loss": 0.003920049949881597,
+      "final_loss": 0.003639976850677341,
+      "iterations": 37
+    },
+    "hier_huber_no_targets/gy": {
+      "initial_loss": 0.004425959009915602,
+      "final_loss": 0.0038706357866062284,
+      "iterations": 65
+    },
+    "hier_huber/lateral": {
+      "initial_loss": 0.0011890666739284507,
+      "final_loss": 0.001115071931544514,
+      "iterations": 59
+    },
+    "hier_huber/longitudinal": {
+      "initial_loss": 0.0038383933028268576,
+      "final_loss": 0.003716227200978405,
+      "iterations": 42
+    },
+    "hier_huber/gx": {
+      "initial_loss": 0.003926291894386526,
+      "final_loss": 0.0036894858041453607,
+      "iterations": 26
+    },
+    "hier_huber/gy": {
+      "initial_loss": 0.0044649504883228375,
+      "final_loss": 0.0039034482986644147,
+      "iterations": 65
+    }
+  }
+]

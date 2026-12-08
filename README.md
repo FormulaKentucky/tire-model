@@ -22,37 +22,35 @@ Every other second pass takes **(n_segments, 6)** and indexes `[:, 0]`.
 Passing `(n_seg, 9)` instead raises IndexError above 9 segments and silently
 fits nonsense at or below 9.
 
-## Using the model (most people want only this)
+## Using the model
 
-`code/tire_predict.py` is standalone, numpy only, 42 KB, parameters embedded.
+Use NumPy with the prediction modules and weight bundle in [code/](code/).
+Select the direct force-space NLLS fit for a measured configuration, or pass
+geometry for an R20 transfer estimate.
 
     import tire_predict as tp
 
-    fx, fy = tp.combined_force(F_z=900, slip_angle_deg=4, slip_ratio=0.08,
-                               camber_deg=1, tire="16.0X7.5-10 R20 7.0",
-                               lambda_mu=1.0, source="pinn")
-    mx = tp.overturning_moment(900, 4, 1, tire=..., slip_ratio=0.08,
-                               source="pinn")
-    mz = tp.aligning_moment(900, 4, 0.0, 1, tire=...)
+    fy = tp.lateral_force(900, 4, tire="16.0X7.5-10 R20 7.0", model="nlls")
+    geometry = (19.0, 6.5, 10.0, 7.0)  # tire diameter, section width, rim diameter and width in inches
+    fx, fy = tp.combined_force(900, 4, 0.08, geometry=geometry)
+    fx_pooled, fy_pooled = tp.combined_force(900, 4, 0.08, model="pooled")
 
-`source` is `"measured"`, `"pinn"` or `"pooled"`. It ONLY decides the
-substitute when a tire has no measured fit for a family, which is just the two
-16.0X7.5-10 specs for longitudinal, G_x and G_y. A measured fit always wins, so
-a measured tire gives identical numbers under all three.
+Geometry input selects the 4.5% Huber hierarchy by default. Compare an
+unmeasured setup with the regularized pooled NLLS control. Use
+`tp.force_model_catalog()` for the weight sets and `tp.force_model_coverage()`
+with a tire or geometry to check which force families have measurements.
+The two 16-inch tires have measured lateral fits only.
 
-`lambda_mu` is road roughness: it scales peak friction through both `mu_x` and
-`mu_y`, i.e. magic.py's `lambda_mu_x` and `lambda_mu_y`.
-
-`aligning_moment` ignores `source` and always uses NLLS, pooled for tires
-without their own M_z fit. No network was trained for M_z.
-
-`overturning_moment` takes an optional `slip_ratio`; pass it to get the
-combined-slip weighted M_x rather than the pure-slip value.
+Existing calls with a named tire and no explicit `model` retain the embedded
+calibration and the legacy `source` fallback rules. The moment functions
+continue to use their separate calibration. See the [weight selection and
+usage guide](code/USAGE.md) and the [R20 force modeling
+report](analysis/R20_MODELING_REPORT.md).
 
 ## Layout
 
     pinn/                      PINN predictions and full network weights
-    code/                      fitting implementation, gates, analysis scripts
+    code/                      prediction modules, runtime weights, fitting and verification
     high_level_params/         second-pass vectors: lateral, longitudinal,
                                G_x, G_y, MX. CSV plus npy in magic.py's order
     low_level_params_MZ/       MZ per-segment coefficients, 429 segments,
