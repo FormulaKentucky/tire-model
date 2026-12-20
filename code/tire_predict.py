@@ -700,10 +700,15 @@ def combined_force(F_z, slip_angle_deg, slip_ratio, camber_deg=0.0, tire=None,
 def overturning_moment(F_z, slip_angle_deg, camber_deg=0.0, tire=None,
                        pressure_kpa=None, lambda_mu=1.0,
                        allow_fallback=False, source="measured",
-                       slip_ratio=None):
+                       slip_ratio=None, *, geometry=None, model=None):
     """Overturning moment M_x in newton-metres.
 
-    Fitted on pure-slip cornering data, so this is the pure-slip value: it
+    Pass model="hierarchical" or geometry to use the pressure-blind head
+    driven by the R20 pure- and combined-slip force models. Select
+    model="pacejka" for equations (4.122–124) or model="pacejka_camber"
+    to include an additional linear camber term.
+
+    The embedded calibration was fitted on pure-slip cornering data, so this is the pure-slip value: it
     takes no slip ratio. Held-out error, GroupKFold by segment, averages 10.1%
     of the 95th-percentile |M_x| across tires, or 8.2% with pressure_kpa given.
 
@@ -716,6 +721,17 @@ def overturning_moment(F_z, slip_angle_deg, camber_deg=0.0, tire=None,
     The pressure-extended form is an EXTENSION, not magic.py's model, and is
     awaiting the physics owner's review. The default path is unaffected by it.
     """
+    if model is not None or geometry is not None:
+        if (model not in (None, "hierarchical", "pooled", "pacejka", "pacejka_camber")
+                or source != "measured" or allow_fallback):
+            raise ValueError("choose hierarchical, pooled, pacejka or pacejka_camber for R20 Mx")
+        if pressure_kpa is not None:
+            raise ValueError("the hierarchical Mx head is pressure-blind")
+        from r20_moments import predict
+        return predict("mx", F_z, slip_angle_deg, camber_deg,
+                       0.0 if slip_ratio is None else slip_ratio, tire, geometry, lambda_mu,
+                       model=model)
+
     family = "mx" if pressure_kpa is None else "mxp"
     v, _ = _resolve(tire, family, allow_fallback)
     p, F_z0 = _core(v, family)
@@ -745,27 +761,28 @@ def overturning_moment(F_z, slip_angle_deg, camber_deg=0.0, tire=None,
 
 def aligning_moment(F_z, slip_angle_deg, slip_ratio=0.0, camber_deg=0.0,
                     tire=None, lambda_mu=1.0, allow_fallback=False,
-                    source="measured"):
-    """Self-aligning moment M_z in newton-metres. Positive per magic.py.
+                    source="measured", *, geometry=None, model=None):
+    """Self-aligning moment in newton-metres using the R20 force carriers.
 
-    Available for four tires only -- 205X70_R20_70/80 and 180X60_R20_60/70.
-    The two 16.0X7.5-10 specs have no straight-line data, and M_z's second pass
-    reads the unloaded radius from the longitudinal vector, so they have no
-    Q-parameters. Calling those raises.
-
-    ACCURACY IS NOT ESTABLISHED. The first pass (per-segment coefficients) sits
-    at 13.3-16.8% of p95 |M_z| in-sample, and no held-out number exists for the
-    second pass. Treat M_z as indicative, not validated -- unlike the forces
-    and M_x.
-
-    Also note B_t, which sets the pneumatic-trail curve's shape, is pinned by
-    its fitting bound in 51% of segments rather than by the data, so these
-    Q-parameters are conditional on that bound. See DECISIONS.md.
-
-    The transcription itself is exact: verify_mz.py checks it against
-    magic.py's own residual and matches to 1.4e-14 across 255 segments.
+    The default and model="hierarchical" use the separately trained Mz head.
+    Pass model="nlls" for a measured tire's Pacejka coefficients,
+    model="pooled" for the shared calibration or model="legacy" for the
+    original cornering calibration.
+    An explicit legacy source or allow_fallback also selects that calibration.
     """
-    # M_z always uses NLLS: no network was trained for it. A tire without its
+    legacy = model == "legacy" or (
+        model is None and geometry is None and (source != "measured" or allow_fallback))
+    if not legacy:
+        if (model not in (None, "hierarchical", "pooled", "nlls")
+                or source != "measured" or allow_fallback):
+            raise ValueError("choose hierarchical, pooled or nlls for R20 Mz")
+        from r20_moments import predict
+        return predict("mz", F_z, slip_angle_deg, camber_deg, slip_ratio,
+                       tire, geometry, lambda_mu, model=model)
+    if geometry is not None:
+        raise ValueError("legacy Mz requires a calibrated tire name")
+
+    # The embedded M_z path uses the legacy NLLS calibration. A tire without its
     # own M_z fit falls back to the pooled Q-vector.
     v, _ = _resolve(tire, "mz", allow_fallback, "pooled")
     q = np.asarray(v, dtype=float)[:N_FITTED["mz"]]

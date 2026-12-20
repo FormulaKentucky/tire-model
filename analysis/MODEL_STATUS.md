@@ -79,10 +79,11 @@ pressure band were omitted. A pressure-only model and the quadratic variants
 did worse than the baseline in that test. The pressure work remains research.
 [Shared-parameter sweep results](pressure/shared_parameters/holdout_sweep.csv) · [Analytical residual transfer](pressure/analytical_residual/pressure_residual_transfer.png)
 
-Overturning moment has a separate measured calibration with optional
-inflation pressure for all six setups. The four aligning-moment calibrations
-have limited validation. Both moment paths retain their original coefficient
-files. [Moment usage and verification](../code/USAGE.md)
+The moment API now offers an Mx head attached to the force hierarchy and a
+separately trained Mz PINN driven by its force outputs. The measured Mx
+calibration retains optional pressure. The new report compares both heads
+against direct and pooled least-squares controls on sweep and size
+holdouts. [Moment model report](moments/REPORT.md)
 
 ## Historical files
 

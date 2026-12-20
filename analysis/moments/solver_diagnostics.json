@@ -1,0 +1,596 @@
+[
+  {
+    "protocol": "all_fit",
+    "fold": "full",
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        2
+      ],
+      "selected_status": 2,
+      "nfev": [
+        44,
+        48,
+        45
+      ],
+      "cost": 1081.2270744102807,
+      "optimality": 5.098761261198892,
+      "continuation_nfev": null
+    },
+    "mz_direct_same_force": {
+      "160X75_R20_70": {
+        "active_parameters": 26,
+        "rank": 25,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          23,
+          29,
+          18
+        ],
+        "cost": 25.709475296486264,
+        "optimality": 0.0173617649171399,
+        "continuation_nfev": null
+      },
+      "160X75_R20_80": {
+        "active_parameters": 26,
+        "rank": 26,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          18,
+          27,
+          20
+        ],
+        "cost": 22.520592460399808,
+        "optimality": 0.005561819960186259,
+        "continuation_nfev": null
+      },
+      "180X60_R20_60": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          27,
+          38,
+          42
+        ],
+        "cost": 202.99178537496093,
+        "optimality": 0.24815995193707913,
+        "continuation_nfev": null
+      },
+      "180X60_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          0,
+          0,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          135,
+          135,
+          38
+        ],
+        "cost": 216.1800060477736,
+        "optimality": 0.27831719263510535,
+        "continuation_nfev": null
+      },
+      "205X70_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          15,
+          36,
+          56
+        ],
+        "cost": 229.6083843093934,
+        "optimality": 2.8146998762240534,
+        "continuation_nfev": null
+      },
+      "205X70_R20_80": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          0,
+          2,
+          0
+        ],
+        "selected_status": 2,
+        "nfev": [
+          135,
+          42,
+          135
+        ],
+        "cost": 215.39061779289054,
+        "optimality": 6.102202164994378,
+        "continuation_nfev": 17
+      }
+    }
+  },
+  {
+    "protocol": "holdout_sweep",
+    "fold": 0,
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        2
+      ],
+      "selected_status": 2,
+      "nfev": [
+        52,
+        40,
+        72
+      ],
+      "cost": 1122.7363870645572,
+      "optimality": 5.510036912480497,
+      "continuation_nfev": null
+    },
+    "mz_direct_same_force": {
+      "160X75_R20_70": {
+        "active_parameters": 26,
+        "rank": 26,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          23,
+          34,
+          28
+        ],
+        "cost": 29.19493960523484,
+        "optimality": 0.4558821017882062,
+        "continuation_nfev": null
+      },
+      "160X75_R20_80": {
+        "active_parameters": 26,
+        "rank": 26,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          25,
+          22,
+          25
+        ],
+        "cost": 22.611217304039748,
+        "optimality": 1.083681220466357,
+        "continuation_nfev": null
+      },
+      "180X60_R20_60": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          42,
+          50,
+          72
+        ],
+        "cost": 211.98338976425887,
+        "optimality": 0.18250727005111858,
+        "continuation_nfev": null
+      },
+      "180X60_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          46,
+          64,
+          93
+        ],
+        "cost": 227.17373612715826,
+        "optimality": 0.9433950700468396,
+        "continuation_nfev": null
+      },
+      "205X70_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          38,
+          76,
+          31
+        ],
+        "cost": 228.18916963723572,
+        "optimality": 0.3368609143326851,
+        "continuation_nfev": null
+      },
+      "205X70_R20_80": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          89,
+          39,
+          58
+        ],
+        "cost": 229.64776213972246,
+        "optimality": 1.6294925773491342,
+        "continuation_nfev": null
+      }
+    }
+  },
+  {
+    "protocol": "holdout_sweep",
+    "fold": 1,
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        2
+      ],
+      "selected_status": 2,
+      "nfev": [
+        26,
+        35,
+        50
+      ],
+      "cost": 1069.066488374732,
+      "optimality": 9.14499715728921,
+      "continuation_nfev": null
+    },
+    "mz_direct_same_force": {
+      "160X75_R20_70": {
+        "active_parameters": 26,
+        "rank": 25,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          24,
+          28,
+          28
+        ],
+        "cost": 25.3717698138436,
+        "optimality": 0.00165602315697918,
+        "continuation_nfev": null
+      },
+      "160X75_R20_80": {
+        "active_parameters": 26,
+        "rank": 26,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          19,
+          50,
+          17
+        ],
+        "cost": 24.611159659888028,
+        "optimality": 0.010162219300622707,
+        "continuation_nfev": null
+      },
+      "180X60_R20_60": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          32,
+          25,
+          49
+        ],
+        "cost": 213.55666623668066,
+        "optimality": 0.6235473658386591,
+        "continuation_nfev": null
+      },
+      "180X60_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          46,
+          46,
+          52
+        ],
+        "cost": 225.94229304377853,
+        "optimality": 0.22452456354567438,
+        "continuation_nfev": null
+      },
+      "205X70_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          36,
+          64,
+          36
+        ],
+        "cost": 230.53496288385685,
+        "optimality": 0.07647760207544477,
+        "continuation_nfev": null
+      },
+      "205X70_R20_80": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          0,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          135,
+          38,
+          57
+        ],
+        "cost": 201.7449683546179,
+        "optimality": 0.29970711804742356,
+        "continuation_nfev": null
+      }
+    }
+  },
+  {
+    "protocol": "holdout_sweep",
+    "fold": 2,
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        2
+      ],
+      "selected_status": 2,
+      "nfev": [
+        82,
+        56,
+        93
+      ],
+      "cost": 1103.1255854249669,
+      "optimality": 1.7591117798428393,
+      "continuation_nfev": null
+    },
+    "mz_direct_same_force": {
+      "160X75_R20_70": {
+        "active_parameters": 26,
+        "rank": 26,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          31,
+          20,
+          18
+        ],
+        "cost": 26.65298743468701,
+        "optimality": 0.2545960410622613,
+        "continuation_nfev": null
+      },
+      "160X75_R20_80": {
+        "active_parameters": 26,
+        "rank": 26,
+        "statuses": [
+          0,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          135,
+          27,
+          21
+        ],
+        "cost": 23.83095991180591,
+        "optimality": 0.16357778750293048,
+        "continuation_nfev": null
+      },
+      "180X60_R20_60": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          50,
+          22,
+          48
+        ],
+        "cost": 200.76754346663088,
+        "optimality": 0.4394403561566562,
+        "continuation_nfev": null
+      },
+      "180X60_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          33,
+          73,
+          72
+        ],
+        "cost": 225.59529465623007,
+        "optimality": 0.14489019157693062,
+        "continuation_nfev": null
+      },
+      "205X70_R20_70": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          33,
+          26,
+          27
+        ],
+        "cost": 225.91627765008553,
+        "optimality": 1.1941972396753384,
+        "continuation_nfev": null
+      },
+      "205X70_R20_80": {
+        "active_parameters": 30,
+        "rank": 30,
+        "statuses": [
+          2,
+          2,
+          2
+        ],
+        "selected_status": 2,
+        "nfev": [
+          46,
+          56,
+          66
+        ],
+        "cost": 209.5187758242723,
+        "optimality": 0.9407657343659802,
+        "continuation_nfev": null
+      }
+    }
+  },
+  {
+    "protocol": "holdout_size",
+    "fold": "160X75",
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        2
+      ],
+      "selected_status": 2,
+      "nfev": [
+        35,
+        79,
+        83
+      ],
+      "cost": 974.4591758232773,
+      "optimality": 3.8213297321778144,
+      "continuation_nfev": null
+    }
+  },
+  {
+    "protocol": "holdout_size",
+    "fold": "180X60",
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        0
+      ],
+      "selected_status": 2,
+      "nfev": [
+        37,
+        60,
+        135
+      ],
+      "cost": 599.7415307382208,
+      "optimality": 2.2258797585348105,
+      "continuation_nfev": null
+    }
+  },
+  {
+    "protocol": "holdout_size",
+    "fold": "205X70",
+    "mz_pooled": {
+      "active_parameters": 30,
+      "rank": 30,
+      "statuses": [
+        2,
+        2,
+        2
+      ],
+      "selected_status": 2,
+      "nfev": [
+        50,
+        25,
+        57
+      ],
+      "cost": 496.5125119660697,
+      "optimality": 3.4687022174070226,
+      "continuation_nfev": null
+    }
+  }
+]

@@ -76,14 +76,42 @@ call uses the selected model’s own pure-slip inputs for both channels.
 `get_params` exposes the tire-level P or R vector. The hierarchy also uses
 operating-point corrections to its sweep-level terms at inference.
 
+## Predict moments with the force hierarchy
+
+Pass `model="hierarchical"` for a named tire or pass explicit geometry in
+inches. The Mx head predicts QSX terms and uses the force hierarchy's Fy.
+The independently trained Mz head uses Pacejka's trail, residual torque and
+longitudinal-force arm equations. The trail uses Fy with the slip-induced
+lateral shift subtracted.
+
+```python
+geometry = (19.0, 6.5, 10.0, 7.0)
+mx = tp.overturning_moment(900, 4, geometry=geometry, slip_ratio=0.08)
+mz = tp.aligning_moment(900, 4, 0.08, geometry=geometry)
+mz_pure = tp.aligning_moment(900, 4, tire="16.0X7.5-10 R20 7.0",
+                             model="hierarchical")
+```
+
+Use `model="pooled"` to run the shared least-squares moment base with the
+same hierarchical force carriers. For measured Mz choose `model="nlls"`.
+For Mx, choose `model="pacejka"` to try equations (4.122–124) or
+`model="pacejka_camber"` for the linear camber extension. Both families
+return newton-metres. The 16-inch setups have cornering
+measurements. Their straight-line moment predictions are extrapolations.
+The new Mx head is pressure-blind. The embedded Mx calibration accepts
+`pressure_kpa` for a measured configuration. Keep `r20_moments.py` and
+`r20_moment_weights.npz` beside the force runtime files.
+[Moment benchmarks](../analysis/moments/REPORT.md)
+
 ### Existing calls and analysis weights
 
 Existing calls with only a named tire use the embedded calibration.
 `source="pinn"` selects the original archived MLP fallback for an unavailable
 family. `source="pooled"` selects the old embedded fallback. Both legacy
 options prefer measured fits. The named `model="pooled"` selects the newer
-regularized pooled control directly. Use one selector per call. The moment
-functions use their own calibrations and still use the legacy interface.
+regularized pooled control directly. Use one selector per call. Named-tire
+Mx calls use the embedded calibration by default. Mz calls use the corrected
+head by default and expose the embedded calibration through `model="legacy"`.
 
 The force API ships the selected pressure-blind weights. The optional pressure
 term for overturning moment belongs to its separate calibration. See the

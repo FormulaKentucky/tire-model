@@ -21,6 +21,7 @@ CODE = ("magic.py", "fit_pipeline.py", "run_baseline.py", "run_spec_worker.py",
         "progress.py", "audit_literals.py", "verify_mx.py", "export_params.py",
         "export_bundle.py", "tire_predict.py", "USAGE.md", "DECISIONS.md", "verify_mz.py",
         "r20_runtime.py", "r20_geometry.py", "r20_hierarchical.py", "r20_force_weights.npz",
+        "r20_moments.py", "r20_moment_weights.npz",
         "requirements.txt")
 ANALYSIS = ("mx_probe.py", "mx_variance.py", "mx_pressure.py",
             "mx_holdout.py", "mz_identifiability.py", "mz_first_pass.py")
@@ -33,6 +34,11 @@ REPORT_ASSETS = (
     "force/tuning/huber_cutoff_sweep.png",
     "pressure/shared_parameters/holdout_sweep.csv",
     "pressure/analytical_residual/pressure_residual_transfer.png",
+    "moments/REPORT.md",
+    "moments/moment_accuracy.csv",
+    "moments/moment_folds.csv",
+    "moments/moment_accuracy.png",
+    "moments/solver_diagnostics.json",
 )
 
 
